@@ -3,7 +3,6 @@ import { router } from "expo-router";
 import { useMemo, useState } from "react";
 import {
 	Image,
-	ScrollView,
 	StyleSheet,
 	Text,
 	TextInput,
@@ -12,6 +11,7 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { AddCardSheet } from "@/components/card/AddCardSheet";
+import { FadeScrollView } from "@/components/ui/FadeScrollView";
 import { FloatingAddButton } from "@/components/ui/FloatingAddButton";
 import { PressableScale } from "@/components/ui/PressableScale";
 import {
@@ -133,7 +133,8 @@ export default function CardsScreen() {
 				</View>
 
 				{tagPool.length > 0 ? (
-					<ScrollView
+					<FadeScrollView
+						fadeColor={screenWorld.billing.background}
 						horizontal
 						showsHorizontalScrollIndicator={false}
 						contentContainerStyle={styles.tagRow}
@@ -149,7 +150,7 @@ export default function CardsScreen() {
 								onPress={() => setActiveTag(activeTag === tag ? null : tag)}
 							/>
 						))}
-					</ScrollView>
+					</FadeScrollView>
 				) : null}
 			</View>
 

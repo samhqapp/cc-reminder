@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 
 import { useColorScheme } from "@/components/useColorScheme";
 import { BottomSheet } from "@/components/ui/BottomSheet";
+import { FadeScrollView } from "@/components/ui/FadeScrollView";
 import { PressableScale } from "@/components/ui/PressableScale";
 import { TextField } from "@/components/ui/TextField";
 import { Button } from "@/components/ui/Button";
@@ -89,7 +90,8 @@ export function AddCardSheet({
 				</View>
 			}
 		>
-			<ScrollView
+			<FadeScrollView
+				fadeColor={stylepass.cream}
 				style={styles.scroll}
 				contentContainerStyle={styles.content}
 				showsVerticalScrollIndicator={false}
@@ -193,7 +195,7 @@ export function AddCardSheet({
 						/>
 					</>
 				) : null}
-			</ScrollView>
+			</FadeScrollView>
 		</BottomSheet>
 	);
 }

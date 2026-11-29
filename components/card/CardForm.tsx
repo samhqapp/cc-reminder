@@ -1,5 +1,7 @@
 import { useMemo, useState } from "react";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
+
+import { FadeScrollView } from "@/components/ui/FadeScrollView";
 
 import { useColorScheme } from "@/components/useColorScheme";
 import { Button } from "@/components/ui/Button";
@@ -85,7 +87,8 @@ export function CardForm({
 	}
 
 	return (
-		<ScrollView
+		<FadeScrollView
+			fadeColor={palette.background}
 			style={{ backgroundColor: palette.background }}
 			contentContainerStyle={styles.content}
 			showsVerticalScrollIndicator={false}
@@ -371,7 +374,7 @@ export function CardForm({
 					/>
 				) : null}
 			</View>
-		</ScrollView>
+		</FadeScrollView>
 	);
 }
 

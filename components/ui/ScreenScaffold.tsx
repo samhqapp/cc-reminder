@@ -5,7 +5,6 @@ import {
 	Animated,
 	Easing,
 	Platform,
-	ScrollView,
 	StyleSheet,
 	Text,
 	View,
@@ -13,6 +12,8 @@ import {
 	type ViewStyle,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+
+import { FadeScrollView } from "@/components/ui/FadeScrollView";
 
 import {
 	motion,
@@ -100,7 +101,8 @@ export function ScreenScaffold({
 					]}
 				/>
 			</View>
-			<ScrollView
+			<FadeScrollView
+				fadeColor={worldTokens.background}
 				style={styles.scroll}
 				contentContainerStyle={[styles.content, contentStyle]}
 				contentInsetAdjustmentBehavior="automatic"
@@ -122,7 +124,7 @@ export function ScreenScaffold({
 					</View>
 					{children}
 				</Animated.View>
-			</ScrollView>
+			</FadeScrollView>
 			{afterScroll}
 		</SafeAreaView>
 	);

@@ -1,7 +1,8 @@
 import { router, Stack, useLocalSearchParams } from "expo-router";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 
 import { CardForm } from "@/components/card/CardForm";
+import { FadeScrollView } from "@/components/ui/FadeScrollView";
 import { useColorScheme } from "@/components/useColorScheme";
 import Colors from "@/constants/Colors";
 import { hairline, radius, spacing, type as typeTokens } from "@/constants/Tokens";
@@ -19,7 +20,8 @@ export default function CardDetailScreen() {
 
 	if (!card) {
 		return (
-			<ScrollView
+			<FadeScrollView
+				fadeColor={palette.background}
 				style={{ backgroundColor: palette.background }}
 				contentContainerStyle={styles.content}
 			>
@@ -37,7 +39,7 @@ export default function CardDetailScreen() {
 						It may have been deleted in another screen state.
 					</Text>
 				</View>
-			</ScrollView>
+			</FadeScrollView>
 		);
 	}
 
