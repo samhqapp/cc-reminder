@@ -99,29 +99,32 @@ export function catchCrashes(): void {
 	});
 }
 
-// Asks once about a saved crash. Either answer deletes the saved report.
+// A declined or accepted report is cleared. Failed uploads retry on the next launch.
 export async function offerCrashReport(): Promise<void> {
+	if (typeof __DEV__ !== 'undefined' && __DEV__) return;
 	const { crash } = await load();
-	if (!crash) return;
-	await update({ crash: undefined });
-	if (!KEY || Date.now() / 1000 - crash.time > MAX_AGE_S) return;
-	await new Promise<void>((resolve) =>
+	if (!crash || !KEY || Date.now() / 1000 - crash.time > MAX_AGE_S) return;
+	const clear = await new Promise<boolean>((resolve) =>
 		Alert.alert(
 			"CC Reminder quit unexpectedly. Send a report?",
 			"The report holds the error and the app version, never your cards or notes.",
 			[
-				{ text: "Don't Send", style: "cancel", onPress: () => resolve() },
+				{ text: "Don't Send", style: "cancel", onPress: () => resolve(true) },
 				{
 					text: "Send",
 					onPress: () => {
 						post("crash", crash)
-							.catch(() => 0)
-							.finally(resolve);
+							.then(
+								(status) => resolve(status >= 200 && status < 300),
+								() => resolve(false),
+							);
 					},
 				},
 			],
+			{ cancelable: true, onDismiss: () => resolve(true) },
 		),
 	);
+	if (clear) await update({ crash: undefined });
 }
 
 export async function countsEnabled(): Promise<boolean> {
@@ -136,6 +139,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 // One count per local day while the switch is on. Every failure is silent.
 export async function pingDaily(now = new Date()): Promise<void> {
+	if (typeof __DEV__ !== 'undefined' && __DEV__) return;
 	try {
 		const state = await load();
 		if (!state.countsOn || !KEY) return;
